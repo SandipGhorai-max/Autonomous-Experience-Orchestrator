@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AEO Fan Assistant</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="fan-styles.css">
+</head>
+<body>
+    <div id="app-container">
+        
+        <!-- Persistent Header -->
+        <header class="app-header glass-panel">
+            <div class="user-info">
+                <div class="avatar">
+                    <img src="https://ui-avatars.com/api/?name=Fan&background=38bdf8&color=0f172a&rounded=true" alt="User">
+                </div>
+                <div class="greeting">
+                    <span class="greet-text">Good Evening</span>
+                    <h1 class="user-name">Alex M.</h1>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn ticket-btn">
+                    <i class="ri-ticket-2-line"></i>
+                </button>
+                <button class="icon-btn notification-btn">
+                    <i class="ri-notification-3-line"></i>
+                    <span class="badge pulse-badge" id="notif-badge">1</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic High-Priority Notification Alert -->
+        <div class="dynamic-alert hidden" id="dynamic-alert">
+            <div class="alert-icon"><i class="ri-route-line"></i></div>
+            <div class="alert-content">
+                <h4 id="alert-title">Route Optimization</h4>
+                <p id="alert-msg">South concourse is congested. Take the East Route to save 5 mins.</p>
+            </div>
+            <button class="alert-action-btn glass-btn">Accept</button>
+        </div>
+
+        <!-- MAIN VIEWS -->
+        <main class="views-container">
+            
+            <!-- VIEW: Home / Dashboard -->
+            <section id="view-home" class="app-view active">
+                
+                <div class="event-card glass-panel splash-glow">
+                    <div class="event-header">
+                        <span class="live-tag"><span class="pulse-dot"></span> LIVE</span>
+                        <span class="event-time">3rd QTR - 04:12</span>
+                    </div>
+                    <h2 class="event-title">Metropolis FC vs United</h2>
+                    <div class="score-board">
+                        <div class="team">
+                            <span class="team-initials">MFC</span>
+                            <span class="score highlight">2</span>
+                        </div>
+                        <div class="vs">vs</div>
+                        <div class="team">
+                            <span class="score">1</span>
+                            <span class="team-initials">UTD</span>
+                        </div>
+                    </div>
+                    <div class="seat-info">
+                        <div class="seat-detail"><i class="ri-focus-3-line"></i> Gate C</div>
+                        <div class="seat-detail"><i class="ri-layout-row-line"></i> Sec 104</div>
+                        <div class="seat-detail"><i class="ri-lifebuoy-line"></i> Row L, Seat 12</div>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Smart Suggestions</h3>
+                <div class="suggestions-scroller">
+                    <div class="suggestion-card glass-panel" onclick="switchView('map')">
+                        <div class="icon-wrap warning"><i class="ri-walk-line"></i></div>
+                        <div class="sugg-text">
+                            <h4>Back to Seat</h4>
+                            <p>Current wait: 2m (Clear)</p>
+                        </div>
+                        <i class="ri-arrow-right-s-line chev"></i>
+                    </div>
+                    <div class="suggestion-card glass-panel">
+                        <div class="icon-wrap success"><i class="ri-restaurant-2-line"></i></div>
+                        <div class="sugg-text">
+                            <h4>Food Ready</h4>
+                            <p>Pick up at Stall 4</p>
+                        </div>
+                        <i class="ri-arrow-right-s-line chev"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: Smart Map (Navigation) -->
+            <section id="view-map" class="app-view">
+                <div class="map-header">
+                    <h2>Live Navigator</h2>
+                    <p class="subtitle">AI avoiding crowd hotspots...</p>
+                </div>
+                
+                <div class="map-container glass-panel">
+                    <!-- Fake Map Representation -->
+                    <div class="virtual-stadium">
+                         <div class="stadium-field"></div>
+                         <div class="user-blip"></div>
+                         <!-- Dynamic path elements added via JS -->
+                         <svg class="routing-svg" viewBox="0 0 200 200">
+                             <defs>
+                                <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#38bdf8" />
+                                    <stop offset="100%" stop-color="#818cf8" />
+                                </linearGradient>
+                             </defs>
+                             <path d="M 50 150 Q 150 150 150 50" stroke="url(#routeGrad)" stroke-width="4" fill="none" stroke-dasharray="10" class="route-path" />
+                         </svg>
+                         <!-- Dynamic Hotspots -->
+                         <div class="crowd-hotspot" style="top: 30%; left: 70%;"></div>
+                    </div>
+                    
+                    <div class="turn-by-turn">
+                        <div class="turn-icon"><i class="ri-corner-up-right-line"></i></div>
+                        <div class="turn-inst">
+                            <h4>Turn Right at Gate D</h4>
+                            <p>50ft • Avoids North Concourse</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: Concessions -->
+            <section id="view-concessions" class="app-view">
+                <div class="page-title-wrap">
+                    <h2>Smart Concessions</h2>
+                    <input type="text" class="glass-input" placeholder="Search food, washrooms...">
+                </div>
+
+                <div class="filters">
+                    <button class="filter-chip active">All</button>
+                    <button class="filter-chip">Food</button>
+                    <button class="filter-chip">Drinks</button>
+                    <button class="filter-chip">Restrooms</button>
+                </div>
+
+                <div class="vendors-list">
+                    <!-- Vendor Card 1 (Busy) -->
+                    <div class="vendor-card glass-panel">
+                        <div class="vendor-img" style="background-image: url('https://images.unsplash.com/photo-1555507015-0624082c3103?auto=format&fit=crop&q=80&w=150');"></div>
+                        <div class="vendor-info">
+                            <h3>Burger Terminal</h3>
+                            <p class="vendor-type">Hot Food • Sec 102</p>
+                            <div class="wait-status warning">
+                                <i class="ri-time-line"></i> <span class="wait-time">15m wait</span>
+                                <div class="capacity-bar"><div class="fill" style="width: 85%; background: var(--warning);"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vendor Card 2 (AEO Suggested) -->
+                    <div class="vendor-card glass-panel suggested">
+                        <div class="aeo-badge"><i class="ri-flashlight-fill"></i> AEO Pick</div>
+                        <div class="vendor-img" style="background-image: url('https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&q=80&w=150');"></div>
+                        <div class="vendor-info">
+                            <h3>Gourmet Dogs</h3>
+                            <p class="vendor-type">Hot Food • Sec 108</p>
+                            <div class="wait-status success">
+                                <i class="ri-time-line"></i> <span class="wait-time">2m wait</span>
+                                <div class="capacity-bar"><div class="fill" style="width: 15%; background: var(--success);"></div></div>
+                            </div>
+                            <div class="promo-text">10% Off Now - Diverts Traffic</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Vendor Card 3 -->
+                    <div class="vendor-card glass-panel">
+                        <div class="vendor-icon-placeholder"><i class="ri-women-line"></i><i class="ri-men-line"></i></div>
+                        <div class="vendor-info">
+                            <h3>Restrooms (East)</h3>
+                            <p class="vendor-type">Facilities • Sec 105</p>
+                            <div class="wait-status success">
+                                <i class="ri-time-line"></i> <span class="wait-time">No Wait</span>
+                                <div class="capacity-bar"><div class="fill" style="width: 5%; background: var(--success);"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: Assistant -->
+            <section id="view-assistant" class="app-view">
+                <div class="chat-header">
+                    <div class="bot-avatar"><i class="ri-robot-2-fill"></i></div>
+                    <div class="bot-info">
+                        <h2>AEO Assistant</h2>
+                        <span class="bot-status"><span class="pulse-dot"></span> Online</span>
+                    </div>
+                </div>
+                
+                <div class="chat-area" id="chat-area">
+                    <div class="message bot glass-panel">
+                        Hi Alex, I'm analyzing stadium flow. How can I help you today?
+                    </div>
+                    <div class="quick-replies">
+                        <button class="glass-btn small">Nearest Restroom</button>
+                        <button class="glass-btn small">Find Vegan Food</button>
+                        <button class="glass-btn small">Report Cleanliness Issue</button>
+                    </div>
+                </div>
+
+                <div class="chat-input-area glass-panel">
+                    <input type="text" placeholder="Ask anything..." id="chat-input-box">
+                    <button class="send-btn" id="send-msg-btn"><i class="ri-send-plane-fill"></i></button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav glass-panel">
+            <button class="nav-btn active" data-target="home">
+                <i class="ri-home-5-line"></i>
+                <i class="ri-home-5-fill active-icon"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" data-target="map">
+                <i class="ri-route-line"></i>
+                <i class="ri-route-fill active-icon"></i>
+                <span>Navigate</span>
+            </button>
+            <button class="nav-btn" data-target="concessions">
+                <i class="ri-store-3-line"></i>
+                <i class="ri-store-3-fill active-icon"></i>
+                <span>Food</span>
+            </button>
+            <button class="nav-btn" data-target="assistant">
+                <i class="ri-sparkling-fill gradient-icon"></i>
+                <i class="ri-sparkling-fill active-icon gradient-icon"></i>
+                <span class="gradient-text">A.I.</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="fan-app.js"></script>
+</body>
+</html>
