@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEO Control Center</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="ri-radar-box-line icon-neon"></i>
+                <span>AEO Core</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class="ri-dashboard-line"></i> Dashboard</a>
+                <a href="#" class="nav-item"><i class="ri-map-pin-user-line"></i> Crowd Dynamics</a>
+                <a href="#" class="nav-item"><i class="ri-route-line"></i> Routing Config</a>
+                <a href="#" class="nav-item"><i class="ri-store-3-line"></i> Concessions</a>
+                <a href="#" class="nav-item"><i class="ri-settings-4-line"></i> System Settings</a>
+            </nav>
+            <div class="system-status">
+                <div class="status-indicator">
+                    <span class="pulse"></span>
+                    System Optimal
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="search-bar">
+                    <i class="ri-search-line"></i>
+                    <input type="text" placeholder="Search sectors, alerts, or cameras...">
+                </div>
+                <div class="user-profile">
+                    <button class="icon-btn"><i class="ri-notification-3-line"></i><span class="badge">3</span></button>
+                    <div class="avatar">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=1e293b&color=38bdf8" alt="Admin Avatar">
+                    </div>
+                </div>
+            </header>
+
+            <div class="grid-layout">
+                <!-- Overview Cards -->
+                <div class="overview-cards">
+                    <div class="card stat-card">
+                        <div class="stat-icon"><i class="ri-group-line"></i></div>
+                        <div class="stat-details">
+                            <h3>Current Capacity</h3>
+                            <p class="stat-value">68,402 <span class="trend up"><i class="ri-arrow-up-line"></i> +1.2%</span></p>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon warning"><i class="ri-alarm-warning-line"></i></div>
+                        <div class="stat-details">
+                            <h3>Predicted Bottlenecks</h3>
+                            <p class="stat-value">2 Active <span class="trend down"><i class="ri-arrow-down-line"></i> -1</span></p>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon success"><i class="ri-time-line"></i></div>
+                        <div class="stat-details">
+                            <h3>Avg Queue Time</h3>
+                            <p class="stat-value">2m 14s <span class="trend down"><i class="ri-arrow-down-line"></i> -45s</span></p>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon purple"><i class="ri-shake-hands-line"></i></div>
+                        <div class="stat-details">
+                            <h3>Sentiment Index</h3>
+                            <p class="stat-value">94/100 <span class="trend up"><i class="ri-arrow-up-line"></i> +0.5</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Map Section -->
+                <div class="card map-section">
+                    <div class="card-header">
+                        <h2>Live Orchestration Map</h2>
+                        <div class="filter-pills">
+                            <button class="active">Heatmap</button>
+                            <button>Flow Vectors</button>
+                            <button>Cameras</button>
+                        </div>
+                    </div>
+                    <div class="map-container" id="stadium-map">
+                        <!-- Simulated Stadium SVG Map -->
+                        <div class="stadium-visual">
+                            <div class="field"></div>
+                            <div class="sector sector-n" data-pop="low"></div>
+                            <div class="sector sector-s" data-pop="high"></div>
+                            <div class="sector sector-e" data-pop="med"></div>
+                            <div class="sector sector-w" data-pop="low"></div>
+                            
+                            <!-- Heatmap Overlays (Simulated via JS/CSS) -->
+                            <div class="hotspot pulse-red" style="top: 20%; left: 80%;"></div>
+                            <div class="hotspot pulse-yellow" style="top: 70%; left: 30%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts & Predictions -->
+                <div class="side-panel">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h2>Congestion Forecast (Next 45m)</h2>
+                        </div>
+                        <canvas id="predictiveChart"></canvas>
+                    </div>
+
+                    <div class="card action-card">
+                        <div class="card-header">
+                            <h2>Autonomous Actions</h2>
+                        </div>
+                        <div class="action-list">
+                            <div class="action-item">
+                                <div class="action-info">
+                                    <h4>Divert Traffic (Gate 4 ➡️ Gate 6)</h4>
+                                    <p>Gate 4 approaching 85% capacity in 10 mins.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="action-item">
+                                <div class="action-info">
+                                    <h4>Promo Deploy: Sector E</h4>
+                                    <p>Send 15% discount push to redistribute crowd from South Concourse.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="action-item">
+                                <div class="action-info">
+                                    <h4>Dynamic Signage Update</h4>
+                                    <p>Update North signs to point to auxiliary restrooms.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
