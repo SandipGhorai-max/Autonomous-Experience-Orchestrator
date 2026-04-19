@@ -3,7 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://ui-avatars.com https://maps.googleapis.com https://maps.gstatic.com https://images.unsplash.com;">
     <title>AEO Fan Assistant</title>
+    <!-- Preloads -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" as="style">
+    <!-- Google Analytics Integration -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FANAPP123"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-FANAPP123');
+    </script>
+    <!-- Google Maps JS API Integration -->
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY_HERE&callback=Function.prototype"></script>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,10 +41,10 @@
                 </div>
             </div>
             <div class="header-actions">
-                <button class="icon-btn ticket-btn">
+                <button class="icon-btn ticket-btn" aria-label="Ticket">
                     <i class="ri-ticket-2-line"></i>
                 </button>
-                <button class="icon-btn notification-btn">
+                <button class="icon-btn notification-btn" aria-label="Notifications">
                     <i class="ri-notification-3-line"></i>
                     <span class="badge pulse-badge" id="notif-badge">1</span>
                 </button>
@@ -215,7 +229,7 @@
 
                 <div class="chat-input-area glass-panel">
                     <input type="text" placeholder="Ask anything..." id="chat-input-box">
-                    <button class="send-btn" id="send-msg-btn"><i class="ri-send-plane-fill"></i></button>
+                    <button class="send-btn" id="send-msg-btn" aria-label="Send Message"><i class="ri-send-plane-fill"></i></button>
                 </div>
             </section>
 
@@ -246,6 +260,6 @@
         </nav>
     </div>
 
-    <script src="fan-app.js"></script>
+    <script defer src="fan-app.js"></script>
 </body>
 </html>
